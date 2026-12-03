@@ -180,15 +180,15 @@ def ical(request):
     cal = Calendar()
     for event in events:
         vevent = VEvent(
-            name=event.title,
+            summary=event.title,
             begin=event.start,
             end=event.stop,
             description=event.get_absolute_full_url(),
             location=event.place
         )
-        cal.events.add(vevent)
+        cal.events.append(vevent)
 
-    return HttpResponse(str(cal), content_type="text/calendar")
+    return HttpResponse(cal.serialize(), content_type="text/calendar")
 
 
 def interested(request, pk):
